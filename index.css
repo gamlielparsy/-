@@ -284,6 +284,6 @@ body > .unitBranding {
 }
 .unitBranding img { display:block; object-fit: contain; height:auto; max-width:100%; }
 .unitBranding .brandSide { width: clamp(40px, 12vw, 82px); }
-.unitBranding .brandUnit { width: clamp(90px, 25vw, 158px); border-radius: 50%; }
+.unitBranding .brandUnit { width: clamp(90px, 25vw, 158px); border-radius: 0; }
 @media (min-width: 768px) { body > .unitBranding { width: min(100%, 700px); } }
 @media (max-width: 380px) { body > .unitBranding { gap: 8px; } }
