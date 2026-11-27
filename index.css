@@ -288,3 +288,9 @@ body > .unitBranding {
 .unitBranding .brandUnit { width: clamp(90px, 25vw, 158px); border-radius: 0; }
 @media (min-width: 768px) { body > .unitBranding { width: min(100%, 700px); } }
 @media (max-width: 380px) { body > .unitBranding { gap: 8px; } }
+
+/* Desktop: keep logos at the top and put spare vertical space above the content, not above the credit. */
+@media (min-width: 768px) {
+    body > .unitBranding { margin-bottom: auto; }
+    body > .byGuylee { margin-top: 0; }
+}
