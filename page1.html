@@ -26,6 +26,31 @@
 </button>
     <!-- <div class="byGuylee">פותח על ידי רב"ט גיא-לי נוימן והותאם ליחידת סגלים מיוחדים על ידי סמל גמליאל פרסי</div> -->
 
+<!-- Overlay -->
+<div id="popupOverlay" class="popupOverlay">
+
+    <div class="popupBox">
+
+        <img class="popupBg" src="assets/elements/popUp.png" alt="">
+
+        <div class="popupText">
+המשאלה שלכם התגשמה! הגעתם לת"ש חובה. בחרו בנושא הרלוונטי עבורכם וגללו לקריאה עליו. לחזרה לכלל הנושאים יש ללחוץ על כפתור התפריט מצד ימין למעלה.        </div>
+
+        <img
+            id="closePopup"
+            class="closePopup"
+            src="assets/buttons/closeBtn.png"
+            alt="סגור">
+
+    </div>
+
+</div>
+
+<!-- כפתור מידע קטן -->
+<button id="infoBtn">
+    ⓘ
+</button>
+
 <div class="topicsContainer">
 
     <button onclick="openTopic(0)">שימוש במערכת ת"ש בטאץ'</button>
@@ -61,6 +86,25 @@
 </div>
 </body>
 <script> 
+const popup = document.getElementById("popupOverlay");
+const closePopup = document.getElementById("closePopup");
+const infoBtn = document.getElementById("infoBtn");
+
+const STORAGE_KEY = "tashAppPopupSeen";
+
+// אם זו הפעם הראשונה
+window.addEventListener("load", () => {
+
+    if (!localStorage.getItem(STORAGE_KEY)) {
+
+        popup.classList.add("show");
+
+        localStorage.setItem(STORAGE_KEY, "true");
+    }
+
+});
+
+
 const topics = [
 
 {
@@ -605,6 +649,29 @@ function closeTopic(){
     .classList.remove("show");
 
 } 
+// סגירה
+closePopup.onclick = () => {
+
+    popup.classList.remove("show");
+
+};
+
+// לחיצה מחוץ לפופאפ
+popup.onclick = (e)=>{
+
+    if(e.target===popup){
+
+        popup.classList.remove("show");
+    }
+
+};
+
+// פתיחה ידנית
+infoBtn.onclick = ()=>{
+
+    popup.classList.add("show");
+
+}; 
 function menu() {   
         window.location.href = "menu.html";
 }
@@ -617,6 +684,116 @@ function menu() {
     }
 
  
+.popupOverlay{
+
+    position:fixed;
+    inset:0;
+
+    background:rgba(0,0,0,.6);
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    z-index:9999;
+}
+
+.popupOverlay.show{
+    display:flex;
+}
+
+/* קופסה */
+
+.popupBox{
+
+    position:relative;
+
+    width:min(85vw,420px);
+
+    animation:popup .35s ease;
+}
+
+/* תמונת הרקע */
+
+.popupBg{
+
+    width:100%;
+    display:block;
+}
+
+/* הטקסט */
+
+.popupText{
+
+    position:absolute;
+
+    top:15%;
+    left:12%;
+    right:12%;
+
+    color:#341a42;
+
+    font-size:1.1rem;
+direction: rtl;
+    font-weight: 600;
+    text-align:center;
+
+    line-height:1.6;
+}
+
+/* כפתור סגירה */
+
+.closePopup{
+
+    position:absolute;
+
+    width:50px;
+
+    bottom:43%;
+    left:50%;
+
+    transform:translateX(-50%);
+width: 20vw;
+    cursor:pointer;
+
+    transition:.2s;
+}
+
+.closePopup:active{
+
+    transform:translateX(-50%) scale(.9);
+}
+
+/* כפתור מידע קטן */
+#infoBtn{
+
+    position:fixed;
+
+    left:5px;
+
+    bottom:10px;
+
+    width:38px;
+    height:38px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background: none;
+
+    color:rgb(84, 7, 88);
+
+    font-size:20px;
+
+    cursor:pointer;
+
+    z-index:1000;
+
+    /* box-shadow:0 5px 15px rgba(0,0,0,.25); */
+}
+
 @keyframes popup{
 
     from{
