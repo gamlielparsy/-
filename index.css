@@ -231,3 +231,41 @@ body #imagePreview { flex: 1; min-height: 0; max-width: 100%; }
     body .popupText { font-size: clamp(.65rem, 2.8vh, .9rem); }
     body .topicBox { height: calc(100dvh - 24px); }
 }
+
+/* The contact graphic keeps its original art; only the subtitle is replaced. */
+body .contactButton {
+    position: relative;
+    display: block;
+    container-type: inline-size;
+}
+body .menuButtons .contactButton { width: min(100%, 330px); }
+body > .title2.contactButton { position: relative; }
+body .contactButton img {
+    display: block;
+    width: 100%;
+    height: auto;
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, 27% 58%, 27% 79%, 62% 79%, 62% 58%, 27% 58%, 0 0);
+}
+body .contactButtonLabel {
+    position: absolute;
+    top: 58%;
+    left: 27%;
+    width: 35%;
+    height: 21%;
+    background: rgba(180, 165, 207, .4);
+    color: #4d3857;
+    direction: rtl;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: yarden, Arial, sans-serif;
+    font-weight: 700;
+    font-size: 6.5cqw;
+    line-height: 1;
+    pointer-events: none;
+}
+body .menuButtons .contactButton { transition: transform .25s; }
+body .menuButtons .contactButton:hover { transform: scale(1.04); }
+body .menuButtons .contactButton:active { transform: scale(.95); }
+body .menuButtons .contactButton img:hover,
+body .menuButtons .contactButton img:active { transform: none; }
