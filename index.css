@@ -327,13 +327,12 @@ body > .title2.plainPageTitle {
 
 /* Decorative purple welfare-corps cord on the right of the main navigation and topic buttons. */
 :root { --welfare-cord: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAABXCAMAAABSg7e/AAAASFBMVEUAAABpL41sMZBqFnJUHnNsMZBkIJtgUaZWI3NWI3UrEGqaV61ubHAAAP84CVb/+/+LUaz/AP93Q5imatB/f/+UMqTpePXam/a/CnSlAAAAGHRSTlMA5qIM6mAYDaNfCRMEAdgCWwFgFgITBQ2yjWNBAAAERElEQVR42n1W25bjIAwzd0Kg6b3//6cr2STtzG43DzOnQTGybAtEjqf41MaQL0+Q4paaJH8DFPFVgmvyPYJfWvLS/weQuMjXEBmAEL9+rxxSBYv/AJKL35c1glv2JHvvv7F3WdwBCMefjxyW6GK1H0Nu1+tNLj8QLxed83vCrsaYfiG8i1GT6OLjgh/uU7QgCQFifHH9HBvYBO/Sm0eQM9YdIzRxy8K9mnf5QFzuybnTCUJTDvE+hIbK+XdtlSNiFsjhoSlkARcXjhA37HCikEMA89w9jOTSIcyVHOt2CZLxGQAdZM4zbwUwB1BXCrbFXa7e7zRvnlsAsAp6hjQaUyeS/dHBkU9gBLwTLXsHIFkeQ1YGqCYzAImAu5x9cLv4yvFB8R0Bnk3Of+7xoaMWu0M+rqzk4BUOUQ+O6JsJuDOuSgad5ak6giNlaAqwJjWAcUStmzYmPn74IOOigAlVjlZ2JwyjAuHvjHXmDky5WAIEFBWdgIuUilpTaCkmIr/NUNrYFFnRX1oJlnjBC7EyTgA3w3q0oYQaReXMStAAfhda5Inp7CvXsonuOLXCSvlyR8I5QkzlFp4EZADC5mcziOk0Vv3wQU0JQLsZx646NVOjQb0wAZtjqYJGUJ1oV0F3M0CGTKdawEDrwx7j11ro7DBdqqMjIO8AClGYuNbuZqXSBvdacxWiKAeiTIZtKB1rCgiAKEqS30UIUfH2onsbwBtAw/i9VGSvgq8s1INCEbDLkK1dzK+uNj6w7ywq5C6DzQEKbIDcwRr9hsk3wMwSIrhwVOzMjsVgD7nYULKHbm6i8WbTbtDmzZal1mfOHbagO53iKjOJeaDsgLrsHTusVPtjgMBDZEWWJwnNWvrt7HOLqlu4iqI14/0J0AjnOC2UBjjPE23/5Jv9R4RaN81tT0IXVtfuuquR7Faq8QagFzq9ZG7BLI8DxTi40BlBXbo+1a/lJ8C2mDr0whpvxwn3TvNlDWVNcBwA4GsAP02WW6CNylx/2uiHQ+pKDxV6l7naelRzMY/EpxrhaYeeGXI1wFldVs2Q5nb05MWGN3MsIESwRtx2Z03aM9oAG4+zmN89Pdu/7Ia4sqsRqWuP040bMmukoU6iR4HOxfZyCXYvI3DANImiVrz7RzCP7rQcGU+nHAPnMaKgiYBVJxF5ZdiMDh0nUssJf6AJXnUTbQujpydA0vFfp0AoHNwFNOhxUY8QrwbS55Wg0B+oSRvbvC9oOaOdbyxW4GaoDgIEvhs2vfsBeBl2XQlh3c/VVYuRP4/6mwrh2ryKWBoHoEN9b94RrP/g9kyj7+t6qr+OG01RjzlV65URUFEzpo9737my4LgRlKyUsgU5nodq1fZT3LPMH1cHZBYCbj3+WkryvExxPf+4WA5QrliDPPzsyfg/L55owqoSmoH/tY61dbIKmVe6f1wKxwvs8Ggx/3VpRAXWBEAK8iv8HxnUIb1WMz5yAAAAAElFTkSuQmCC"); }
-body .menuButtons a.plainMenuButton,
-body > .title2.plainPageTitle,
-body .topicsContainer button { position: relative; padding-inline: clamp(30px, 5vw, 44px); }
-body .menuButtons a.plainMenuButton::after,
-body > .title2.plainPageTitle::after,
-body .topicsContainer button::after,
-body > .button::after {
+body .menuButtons a.plainMenuButton {
+    position: relative;
+    padding-inline: clamp(30px, 5vw, 44px);
+    overflow: visible;
+}
+body .menuButtons a.plainMenuButton::after {
     content: "";
     position: absolute;
     top: 8px;
@@ -346,14 +345,7 @@ body > .button::after {
     pointer-events: none;
     z-index: 2;
 }
-body .menuButtons a.plainMenuButton,
-body > .title2.plainPageTitle,
-body .topicsContainer button,
-body > .button { overflow: visible; }
-body .menuButtons a.plainMenuButton::before,
-body > .title2.plainPageTitle::before,
-body .topicsContainer button::before,
-body > .button::before {
+body .menuButtons a.plainMenuButton::before {
     content: "";
     position: absolute;
     top: 7px;
@@ -367,10 +359,6 @@ body > .button::before {
     pointer-events: none;
     z-index: 1;
 }
-body .topicsContainer button::after { height: 72px; width: 27px; right: -11px; }
-body > .button { position: relative; }
-body > .button::after { height: 84px; right: -14px; }
 @media (max-width: 767px) {
-    body .menuButtons a.plainMenuButton::after,
-    body > .title2.plainPageTitle::after { right: -11px; height: 82px; }
+    body .menuButtons a.plainMenuButton::after { right: -11px; height: 82px; }
 }
