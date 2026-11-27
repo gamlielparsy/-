@@ -366,3 +366,9 @@ body > .title2.plainPageTitle::before {
     body .menuButtons a.plainMenuButton::after,
     body > .title2.plainPageTitle::after { right: -11px; height: 82px; }
 }
+
+/* Temporary red markers for material requiring unit-specific review. */
+body .topicsContainer button.needsUnitReview {
+    background: #a8202e;
+    color: #fff;
+}
