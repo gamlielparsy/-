@@ -269,3 +269,21 @@ body .menuButtons .contactButton:hover { transform: scale(1.04); }
 body .menuButtons .contactButton:active { transform: scale(.95); }
 body .menuButtons .contactButton img:hover,
 body .menuButtons .contactButton img:active { transform: none; }
+
+
+/* New unit branding, shared by all six pages */
+body > .unitBranding {
+    direction: ltr;
+    width: min(100%, 700px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr) minmax(0, 1fr);
+    align-items: start;
+    justify-items: center;
+    gap: clamp(8px, 3vw, 24px);
+    flex-shrink: 0;
+}
+.unitBranding img { display:block; object-fit: contain; height:auto; max-width:100%; }
+.unitBranding .brandSide { width: clamp(40px, 12vw, 82px); }
+.unitBranding .brandUnit { width: clamp(90px, 25vw, 158px); border-radius: 50%; }
+@media (min-width: 768px) { body > .unitBranding { width: min(100%, 700px); } }
+@media (max-width: 380px) { body > .unitBranding { gap: 8px; } }
