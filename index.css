@@ -289,8 +289,15 @@ body > .unitBranding {
 @media (min-width: 768px) { body > .unitBranding { width: min(100%, 700px); } }
 @media (max-width: 380px) { body > .unitBranding { gap: 8px; } }
 
-/* Desktop: keep logos at the top and put spare vertical space above the content, not above the credit. */
+/* Desktop: distribute spare vertical space evenly above and below the main content. */
 @media (min-width: 768px) {
     body > .unitBranding { margin-bottom: auto; }
-    body > .byGuylee { margin-top: 0; }
+    body > .byGuylee { margin-top: auto; }
+    body:not(:has(> .byGuylee))::after {
+        content: "";
+        flex: 0 0 0;
+        margin-top: auto;
+        order: 10;
+        pointer-events: none;
+    }
 }
