@@ -14,27 +14,11 @@
     </header>
 
     <div class="byGuylee">פותח על ידי רב"ט גיא-לי נוימן והותאם ליחידת סגלים מיוחדים על ידי סמל גמליאל פרסי</div>
-<div class="menuButtons">
-
-    <a href="page1.html">
-        <span class="lampFreeButton" style="--button-art: url('assets/buttons/hova.png')"><img src="assets/buttons/hova.png" alt="כפתור 1"></span>
-    </a>
-
-    <a href="page2.html">
-        <span class="lampFreeButton" style="--button-art: url('assets/buttons/keva.png')"><img src="assets/buttons/keva.png" alt="כפתור 2"></span>
-    </a>
-
-    <a href="page3.html">
-        <span class="lampFreeButton" style="--button-art: url('assets/buttons/banks.png')"><img src="assets/buttons/banks.png" alt="כפתור 3"></span>
-    </a>
-
-    <a href="page4.html">
-        <span class="lampFreeButton" style="--button-art: url('assets/buttons/contact.png')"><span class="contactButton" role="img" aria-label="אנשי קשר ביחידה">
-        <img src="assets/buttons/contact.png" alt="">
-        <span class="contactButtonLabel" aria-hidden="true">ביחידה</span>
-        </span></span>
-    </a>
-
+<div class="menuButtons" dir="rtl">
+    <a class="plainMenuButton" href="page1.html"><span class="menuMainLabel">חובה</span></a>
+    <a class="plainMenuButton" href="page2.html"><span class="menuMainLabel">קבע</span></a>
+    <a class="plainMenuButton menuTwoLines" href="page3.html"><span class="menuMainLabel">הוצאת אישורים</span><span class="menuSubLabel">על פי בנק</span></a>
+    <a class="plainMenuButton menuTwoLines" href="page4.html"><span class="menuMainLabel">אנשי קשר</span><span class="menuSubLabel">ביחידה</span></a>
 </div>
 <!-- Overlay -->
 <div id="popupOverlay" class="popupOverlay">
@@ -135,19 +119,6 @@ function menu() {
     justify-content:center;
 }
 
-.menuButtons img{
-    width:min(75vw,330px);
-    cursor:pointer;
-    transition:0.25s;
-}
-
-.menuButtons img:hover{
-    transform:scale(1.04);
-}
-
-.menuButtons img:active{
-    transform:scale(0.95);
-}
 /* מסך כהה */
 
 .popupOverlay{
@@ -273,38 +244,39 @@ width: 20vw;
 
 }
 
-/* Menu artwork: preserve the original labels, replace only the lamp corner
-   with the matching blank corner reflected from the same image. */
-body .menuButtons .lampFreeButton {
-    display: block;
-    position: relative;
+/* Flat, text-based menu buttons — no embedded artwork or clipping. */
+body .menuButtons a.plainMenuButton {
     width: min(100%, 330px);
-    aspect-ratio: 366 / 102;
-    isolation: isolate;
-    transition: transform .25s;
+    min-height: 80px;
+    padding: 8px 12px;
+    border: 0;
+    border-radius: 14px;
+    background: #b3a5ca;
+    color: #4d3857;
+    text-decoration: none;
+    text-align: center;
+    direction: rtl;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    font-family: yarden, Arial, sans-serif;
+    font-weight: 700;
+    line-height: 1.12;
+    transition: transform .25s ease;
 }
-body .menuButtons .lampFreeButton > img,
-body .menuButtons .lampFreeButton > .contactButton {
-    display: block;
-    width: 100%;
-    height: auto;
-    clip-path: polygon(0 0, 100% 0, 100% 45%, 94% 45%, 92% 53%, 89% 57%, 86% 52%, 84% 59%, 79% 61%, 73% 57%, 72% 61%, 77% 75%, 81% 85%, 82% 100%, 0 100%);
+.plainMenuButton .menuMainLabel {
+    font-size: clamp(2rem, 6vw, 3rem);
 }
-body .menuButtons .lampFreeButton::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--button-art) center / 100% 100% no-repeat;
-    transform: translateX(-7.65%) scaleX(-1);
-    clip-path: polygon(0 54%, 20% 54%, 22% 100%, 0 100%);
-    pointer-events: none;
+.plainMenuButton.menuTwoLines .menuMainLabel {
+    font-size: clamp(1.6rem, 5vw, 2.25rem);
 }
-body .menuButtons .lampFreeButton > img:hover,
-body .menuButtons .lampFreeButton > img:active,
-body .menuButtons .lampFreeButton > .contactButton:hover,
-body .menuButtons .lampFreeButton > .contactButton:active { transform: none; }
-body .menuButtons .lampFreeButton:hover { transform: scale(1.04); }
-body .menuButtons .lampFreeButton:active { transform: scale(.95); }
+.plainMenuButton .menuSubLabel {
+    font-size: clamp(1.1rem, 3.5vw, 1.4rem);
+}
+body .menuButtons a.plainMenuButton:hover { transform: scale(1.04); }
+body .menuButtons a.plainMenuButton:active { transform: scale(.95); }
+body .menuButtons a.plainMenuButton:focus-visible { outline: 3px solid white; outline-offset: 4px; }
 </style>
 </html>
