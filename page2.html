@@ -218,6 +218,9 @@ resources.forEach((item)=>{
     const btn=document.createElement("button");
 
     btn.innerHTML=item.title;
+    if (["החזרי גני ילדים", "החזרי קייטנות", "החזרי הוצאות"].includes(item.title)) {
+        btn.classList.add("needsUnitReview");
+    }
 
 
     btn.onclick=()=>{
