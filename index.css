@@ -421,7 +421,7 @@ body > h1.title2.plainPageTitle::after {
     right: -1px;
     width: 43px;
     height: 118px;
-    background: var(--welfare-braid-art) center / contain no-repeat;
+    background: var(--welfare-cord) center / contain no-repeat;
     transform: none;
     filter: drop-shadow(2px 3px 2px #24112a70);
     pointer-events: none;
