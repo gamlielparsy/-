@@ -177,7 +177,9 @@ body .topicsContainer button {
 }
 body .topicsContainer .topicBtn img { width: 48px; height: 48px; object-fit: contain; }
 body > .menuBtn {
-    position: static;
+    position: sticky;
+    top: 12px;
+    right: auto;
     align-self: flex-end;
     margin: -4px 0 0;
     background: rgba(255,255,255,.8);
@@ -220,7 +222,7 @@ body #imagePreview { flex: 1; min-height: 0; max-width: 100%; }
     body > .menuButtons { grid-template-columns: repeat(2, minmax(0, 1fr)); direction: rtl; gap: 24px; }
     body > .topicsContainer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     body .topicsContainer button { font-size: 1.5rem; min-height: 76px; }
-    body > .menuBtn { position: absolute; top: 24px; right: 24px; margin: 0; }
+    body > .menuBtn { position: fixed; top: 24px; right: 24px; margin: 0; }
     body:has(> .ginnie) > .title { width: min(48vw, 440px); }
     body > .ginnie { width: min(30vw, 240px); }
     body > .button { width: 270px; }
