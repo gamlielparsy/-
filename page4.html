@@ -1,12 +1,16 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="he">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>אתר הת״ש</title>
-  <link rel="stylesheet" href="index.css?v=home-sticky-20261230">
+  <link rel="stylesheet" href="index.css?v=updated-time-20261230">
 </head>
 <body>
+    <div class="siteUpdatedAt" dir="rtl" lang="he">מעודכן ל־<time dir="ltr" datetime="{{ site.time | date: '%Y-%m-%dT%H:%M:%S%:z' }}">{{ site.time | date: '%d/%m/%Y · %H:%M' }}</time></div>
     <header class="unitBranding" dir="ltr" aria-label="סמלי היחידה">
       <img class="brandSide brandIDF" src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Badge_of_the_Israeli_Defense_Forces_2022_version.svg/330px-Badge_of_the_Israeli_Defense_Forces_2022_version.svg.png" alt="צה״ל" referrerpolicy="no-referrer">
       <img class="brandUnit" src="assets/logos/special-staff.svg?v=2" alt="סגלים מיוחדים">
