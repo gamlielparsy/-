@@ -7,7 +7,7 @@ layout: null
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>אתר הת״ש</title>
-  <link rel="stylesheet" href="index.css?v=updated-time-20261230">
+  <link rel="stylesheet" href="index.css?v=no-genie-20261230">
 </head>
 <body>
     <div class="siteUpdatedAt" dir="rtl" lang="he">מעודכן ל־<time dir="ltr" datetime="{{ site.time | date: '%Y-%m-%dT%H:%M:%S%:z' }}">{{ site.time | date: '%d/%m/%Y · %H:%M' }}</time></div>
@@ -26,23 +26,10 @@ layout: null
 </div>
 <!-- Overlay -->
 <div id="popupOverlay" class="popupOverlay">
-
-    <div class="popupBox">
-
-        <img class="popupBg" src="assets/elements/popUp.png" alt="">
-
-        <div class="popupText">
- אני ג’יניתש ואני הולך להגשים את כל משאלות הת”ש שלכם! באתר זה, נלמד על זכויות הת”ש שלנו כחיילי חובה וקבע, על איך נוציא אישורים לפי בנק ומי צוות הת״ש ביחידה שלנו.  לחצו על הנושא הרלוונטי עבורכם ונלמד עליו ביחד.
-        </div>
-
-        <img
-            id="closePopup"
-            class="closePopup"
-            src="assets/buttons/closeBtn.png"
-            alt="סגור">
-
+    <div class="popupBox" role="dialog" aria-modal="true" aria-label="מידע על העמוד">
+        <div class="popupText" dir="rtl">באתר תוכלו לקרוא על זכויות הת״ש לחיילי חובה וקבע, ללמוד כיצד להוציא אישורים לפי בנק ולמצוא את פרטי צוות הת״ש ביחידה. בחרו בנושא הרלוונטי.</div>
+        <button id="closePopup" class="closePopup" type="button">סגור</button>
     </div>
-
 </div>
 
 <!-- כפתור מידע קטן -->

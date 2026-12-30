@@ -7,7 +7,7 @@ layout: null
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>אתר הת״ש</title>
-  <link rel="stylesheet" href="index.css?v=updated-time-20261230">
+  <link rel="stylesheet" href="index.css?v=no-genie-20261230">
 </head>
 <body>
     <div class="siteUpdatedAt" dir="rtl" lang="he">מעודכן ל־<time dir="ltr" datetime="{{ site.time | date: '%Y-%m-%dT%H:%M:%S%:z' }}">{{ site.time | date: '%d/%m/%Y · %H:%M' }}</time></div>
@@ -27,22 +27,10 @@ layout: null
 
 <!-- Overlay -->
 <div id="popupOverlay" class="popupOverlay">
-
-    <div class="popupBox">
-
-        <img class="popupBg" src="assets/elements/popUp.png" alt="">
-
-        <div class="popupText">
-המשאלה שלכם התגשמה! הגעתם לת"ש קבע. בחרו בנושא הרלוונטי עבורכם ותגיעו לקישור / תמונה /מסמך הרלוונטיים עבורו. לחזרה לתפריט הראשי יש ללחוץ על כפתור הבית מצד ימין למעלה.        </div>
-
-        <img
-            id="closePopup"
-            class="closePopup"
-            src="assets/buttons/closeBtn.png"
-            alt="סגור">
-
+    <div class="popupBox" role="dialog" aria-modal="true" aria-label="מידע על העמוד">
+        <div class="popupText" dir="rtl">בחרו בנושא הרלוונטי כדי להגיע לקישור, לתמונה או למסמך המתאים. לחזרה לתפריט הראשי לחצו על כפתור הבית.</div>
+        <button id="closePopup" class="closePopup" type="button">סגור</button>
     </div>
-
 </div>
 
 <!-- כפתור מידע קטן -->
